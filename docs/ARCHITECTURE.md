@@ -99,7 +99,7 @@ The codebase is organized into modular layers with strict separation between run
   - `aud001`: Direct Prisma write bypassing audited client.
   - `aud002`: Unguarded `auditRouter` mount.
   - `aud003`: Raw SQL write to audited model.
-- **`report/`:** Renders findings and matrices into Markdown (`formatMarkdownReport`), JSON (`formatJsonReport`), and SARIF v2.1.0 (`formatSarifReport`).
+- **`report/`:** Renders findings and matrices into Markdown (`formatMarkdownReport`), Terminal compact list (`formatTerminalReport`), JSON (`formatJsonReport`), and SARIF v2.1.0 (`formatSarifReport`).
 - **`drift.ts`:** Evaluates PostgreSQL audit log entries against the static RBAC matrix to detect unauthorized mutations (`DRIFT001`), missing actor roles (`DRIFT002`), and ownership violations (`DRIFT003`).
 - **`scan.ts`:** Top-level orchestration function tying project loading, schema parsing, mount resolution, rule execution, and reporting together.
 

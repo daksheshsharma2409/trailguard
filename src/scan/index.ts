@@ -153,6 +153,7 @@ export {
 
 export {
   formatMarkdownReport,
+  formatTerminalReport,
   REPORT_CAVEAT,
   REPORT_LIMITATIONS,
   formatJsonReport,
@@ -163,6 +164,7 @@ export {
 } from './report/index.js';
 export type {
   MarkdownReportOptions,
+  TerminalReportOptions,
   SarifLog,
   SarifRun,
   SarifResult,

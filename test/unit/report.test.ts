@@ -28,6 +28,7 @@ import {
   REPORT_CAVEAT,
   REPORT_LIMITATIONS,
 } from '../../src/scan/report/markdown.js';
+import { formatTerminalReport } from '../../src/scan/report/terminal.js';
 import {
   formatJsonReport,
   parseJsonReport,
@@ -177,3 +178,50 @@ describe('JSON reporter', () => {
     expect(() => formatJsonReport(invalidResult as unknown as ScanResult)).toThrow();
   });
 });
+
+describe('Terminal reporter (compact format)', () => {
+  it('generates compact matrix with C R U D columns and legend', async () => {
+    const scanResult = await runScanOnFixture('clean');
+    const report = formatTerminalReport(scanResult, {
+      version: '0.1.7',
+      configPath: 'test/fixtures/clean/trailguard.config.ts',
+      color: false,
+    });
+
+    expect(report).toContain('RBAC ACCESS MATRIX');
+    expect(report).toContain('routes analyzed');
+    expect(report).toContain('RESOURCE          C   R   U   D');
+    expect(report).toContain('───────────────────────────────');
+    expect(report).toContain('Legend');
+    expect(report).toContain('✓  Verified');
+    expect(report).toContain('◐  Detected, uncertain');
+    expect(report).toContain('✕  No detected access');
+    expect(report).toContain('_No findings detected._');
+    expect(report).toContain('## Limitations');
+  });
+
+  it('formats findings grouped by risk with counts and aligned columns', async () => {
+    const scanResult = await runScanOnFixture('missing-auth');
+    const report = formatTerminalReport(scanResult, {
+      version: '0.1.7',
+      configPath: 'test/fixtures/missing-auth/trailguard.config.ts',
+      color: false,
+    });
+
+    expect(report).toContain('FINDINGS');
+    expect(report).toContain('HIGH  [1]');
+    expect(report).toContain('  RBAC001 DELETE /api/posts/:id');
+  });
+
+  it('applies ANSI color codes when color is enabled', async () => {
+    const scanResult = await runScanOnFixture('missing-auth');
+    const report = formatTerminalReport(scanResult, {
+      version: '0.1.7',
+      color: true,
+    });
+
+    // Check ANSI escape for red on HIGH
+    expect(report).toContain('\x1b[31mHIGH  [1]\x1b[0m');
+  });
+});
+

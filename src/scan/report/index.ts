@@ -11,6 +11,9 @@ export {
 } from './markdown.js';
 export type { MarkdownReportOptions } from './markdown.js';
 
+export { formatTerminalReport } from './terminal.js';
+export type { TerminalReportOptions } from './terminal.js';
+
 export {
   formatJsonReport,
   parseJsonReport,

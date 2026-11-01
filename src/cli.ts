@@ -26,7 +26,7 @@ program
 
 interface CliScanOptions {
   config?: string | undefined;
-  format?: 'md' | 'json' | 'sarif' | undefined;
+  format?: 'terminal' | 'md' | 'json' | 'sarif' | undefined;
   out?: string | undefined;
   failOn?: Risk | 'none' | undefined;
   baseline?: string | undefined;
@@ -39,7 +39,7 @@ program
   .command('scan [src]')
   .description('Scan Express source for unprotected routes and audit-coverage gaps')
   .option('--config <path>', 'Path to trailguard.config.ts/js/json')
-  .option('--format <fmt>', 'Output format: md | json | sarif', 'md')
+  .option('--format <fmt>', 'Output format: terminal | md | json | sarif', 'terminal')
   .option('--out <file>', 'Write output to file instead of stdout')
   .option('--fail-on <level>', 'Exit 1 if any finding ≥ level: none | low | medium | high', 'high')
   .option('--baseline <file>', 'Suppress findings matching baseline file')

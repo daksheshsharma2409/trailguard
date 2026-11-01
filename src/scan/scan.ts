@@ -28,6 +28,7 @@ import { runRules } from './rules/index.js';
 import { findPrismaWrites } from './prisma-writes.js';
 import { deriveMatrix } from './matrix.js';
 import { formatMarkdownReport } from './report/markdown.js';
+import { formatTerminalReport } from './report/terminal.js';
 import { formatJsonReport } from './report/json.js';
 import { formatSarifReport } from './report/sarif.js';
 import { getPackageVersion } from '../core/version.js';
@@ -38,8 +39,10 @@ export interface ScanOptions {
   config?: string | Config | UserConfig | undefined;
   /** Entry path override (e.g. from CLI positional arg). */
   src?: string | undefined;
-  /** Output report format (default: 'md'). */
-  format?: 'md' | 'json' | 'sarif' | undefined;
+  /** Output report format (default: 'terminal'). */
+  format?: 'terminal' | 'md' | 'markdown' | 'json' | 'sarif' | undefined;
+  /** Whether to colorize terminal output (default: autodetect via isTTY). */
+  color?: boolean | undefined;
   /** File path to write report to (in addition to returning it). */
   out?: string | undefined;
   /** Risk threshold to trigger failure exit code 1 (default: 'high'). */
@@ -160,16 +163,30 @@ export async function scan(options: ScanOptions = {}): Promise<ScanOutput> {
   };
 
   // 11. Format output report
-  const fmt = options.format ?? 'md';
+  let fmt = options.format;
+  if (!fmt) {
+    if (options.out && (options.out.endsWith('.md') || options.out.endsWith('.markdown'))) {
+      fmt = 'md';
+    } else {
+      fmt = 'terminal';
+    }
+  }
+
   let report: string;
   if (fmt === 'json') {
     report = formatJsonReport(scanResult);
   } else if (fmt === 'sarif') {
     report = formatSarifReport(scanResult);
-  } else {
+  } else if (fmt === 'md' || fmt === 'markdown') {
     report = formatMarkdownReport(scanResult, {
       version: scanResult.version,
       configPath: configFilePath,
+    });
+  } else {
+    report = formatTerminalReport(scanResult, {
+      version: scanResult.version,
+      configPath: configFilePath,
+      color: options.color,
     });
   }
 

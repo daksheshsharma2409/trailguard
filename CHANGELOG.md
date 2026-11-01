@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.7] - 2026-11-01
+
+### Added
+- Added compact terminal reporter (`formatTerminalReport`) for `trailguard scan`, replacing wide, wrapping Markdown tables in CLI stdout with:
+  - Fixed-width compact RBAC Permission Matrix displaying CRUD actions per resource with security state glyphs (`✓` Verified, `◐` Detected/uncertain, `✕` No detected access) and an explanatory legend.
+  - Compact Findings list grouped by risk (`HIGH`, `MEDIUM`, `LOW`), color-coded with ANSI colors (red, yellow, cyan), vertically aligned columns, and compact route / file locations.
+- Added `--format terminal` option (defaulting to terminal output for interactive CLI and CI console runs while preserving `--format md`, `--format json`, and `--format sarif`).
+
 ## [0.1.6] - 2026-10-29
 
 ### Added
@@ -68,6 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+[0.1.7]: https://github.com/daksheshsharma2409/trailguard/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/daksheshsharma2409/trailguard/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/daksheshsharma2409/trailguard/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/daksheshsharma2409/trailguard/compare/v0.1.3...v0.1.4

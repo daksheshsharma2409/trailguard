@@ -25,7 +25,7 @@ export interface CiCommandOptions {
   src?: string | undefined;
   noDb?: boolean | undefined;
   db?: boolean | undefined; // Passed from commander when --no-db is handled
-  format?: 'md' | 'json' | 'sarif' | undefined;
+  format?: 'terminal' | 'md' | 'json' | 'sarif' | undefined;
   out?: string | undefined;
   failOn?: Risk | 'none' | undefined;
   baseline?: string | undefined;
